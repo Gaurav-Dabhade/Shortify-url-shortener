@@ -1,9 +1,9 @@
-import "./App.css";
+import "./index.css";
 
 function App() {
   return (
     <>
-      <div>Subscribe to Saga World</div>
+      <div className='text-2xl'>Subscribe to Saga World</div>
     </>
   );
 }
