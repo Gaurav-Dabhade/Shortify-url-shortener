@@ -1,2 +1,16 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+
+/* index.css */
+:root {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  /* ...other vars... */
+}
+
+/* Apply background & text without Tailwind */
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground)); /* ensure --foreground exists */
+}
