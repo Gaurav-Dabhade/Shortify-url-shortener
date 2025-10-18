@@ -11,6 +11,7 @@ import {
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { BeatLoader } from "react-spinners";
+import Error from "./error";
 
 const Login = () => {
   return (
@@ -24,9 +25,11 @@ const Login = () => {
       <CardContent className='space-y-2'>
         <div className='space-y-1'>
           <Input name='email' type='email' placeholder='Enter Email' />
+          <Error message={"some error"} />
         </div>
         <div className='space-y-1'>
           <Input name='password' type='password' placeholder='Enter Password' />
+          <Error message={"some error"} />
         </div>
       </CardContent>
       <CardFooter>
