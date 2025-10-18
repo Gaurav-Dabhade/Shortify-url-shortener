@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Card,
   CardAction,
@@ -13,15 +13,32 @@ import { Button } from "./ui/button";
 import { BeatLoader } from "react-spinners";
 import Error from "./error";
 import * as Yup from "yup";
+import useFetch from "@/hooks/use-fetch";
+import { login } from "@/db/apiAuth";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { UrlState } from "@/context";
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState([]);
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const longLink = searchParams.get("createNew");
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
+
+  const { data, loading, error, fn: fnLogin } = useFetch(login, formData);
+  const { fetchUser } = UrlState();
+
+  useEffect(() => {
+    if (error == null && data) {
+      navigate(`/dashboard?${longLink ? `createNew=${longLink}` : ""}`);
+      fetchUser();
+    }
+  }, [data, error]);
 
   const handleLogin = async () => {
     setErrors([]);
@@ -38,6 +55,7 @@ const Login = () => {
       await schema.validate(formData, { abortEarly: false }); //abortEarly false returns on first error other than all validation errors
 
       //api calls
+      await fnLogin();
     } catch (e) {
       const newError = [];
 
@@ -56,6 +74,7 @@ const Login = () => {
         <CardDescription>
           to your account if you already have one{" "}
         </CardDescription>
+        {error && <Error message={error.message} />}
       </CardHeader>
       <CardContent className='space-y-2'>
         <div className='space-y-1'>
@@ -79,7 +98,7 @@ const Login = () => {
       </CardContent>
       <CardFooter>
         <Button variant='outline' onClick={handleLogin}>
-          {true ? <BeatLoader size={10} color='#36d7b7' /> : "Login"}
+          {loading ? <BeatLoader size={10} color='#36d7b7' /> : "Login"}
         </Button>
       </CardFooter>
     </Card>

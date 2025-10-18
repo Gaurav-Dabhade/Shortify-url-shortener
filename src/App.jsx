@@ -6,6 +6,8 @@ import Auth from "./pages/auth";
 import Link from "./pages/link";
 import LandingPage from "./pages/landing";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import UrlProvider from "./context";
+
 const router = createBrowserRouter([
   {
     element: <AppLayout />,
@@ -35,7 +37,11 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <UrlProvider>
+      <RouterProvider router={router} />
+    </UrlProvider>
+  );
 }
 
 export default App;
