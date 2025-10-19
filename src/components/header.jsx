@@ -11,10 +11,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LinkIcon, LogOut } from "lucide-react";
+import { UrlState } from "@/context";
 
 const Header = () => {
   const navigate = useNavigate();
-  const user = true;
+  const { user, fetchUser } = UrlState();
+
   return (
     <>
       <nav className='py-4 flex items-center justify-between'>
@@ -36,7 +38,12 @@ const Header = () => {
                 </Avatar>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuLabel>Gaurav Dabhade</DropdownMenuLabel>
+                <DropdownMenuLabel>
+                  {user?.raw_user_meta_data?.name ||
+                    user?.user_metadata?.name ||
+                    user?.email ||
+                    "User"}
+                </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   <LinkIcon className='mr-1 h4 w-4' />
