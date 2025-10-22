@@ -12,10 +12,15 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LinkIcon, LogOut } from "lucide-react";
 import { UrlState } from "@/context";
+import useFetch from "@/hooks/use-fetch";
+import { logout } from "@/db/apiAuth";
+import { BarLoader } from "react-spinners";
 
 const Header = () => {
   const navigate = useNavigate();
   const { user, fetchUser } = UrlState();
+
+  const { loading, fn: fnLogout } = useFetch(logout);
 
   return (
     <>
@@ -33,8 +38,8 @@ const Header = () => {
             <DropdownMenu>
               <DropdownMenuTrigger className=' rounded-full overflow-hidden'>
                 <Avatar>
-                  <AvatarImage src='https://github.com/shadcn.png' />
-                  <AvatarFallback>GD</AvatarFallback>
+                  <AvatarImage src='https://github.com/evilrabbit.png' />
+                  <AvatarFallback>Profile</AvatarFallback>
                 </Avatar>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
@@ -51,13 +56,23 @@ const Header = () => {
                 </DropdownMenuItem>
                 <DropdownMenuItem className='text-red-400'>
                   <LogOut className='mr-1 h4 w-4' />
-                  <span>Logout</span>
+                  <span
+                    onClick={() => {
+                      fnLogout().then(() => {
+                        fetchUser();
+                        navigate("/");
+                      });
+                    }}
+                  >
+                    Logout
+                  </span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           )}
         </div>
       </nav>
+      {loading && <BarLoader className='mb-4' width={"100%"} color='#36d7b7' />}
     </>
   );
 };
