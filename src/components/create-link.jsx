@@ -112,7 +112,7 @@ export function CreateLink() {
           placeholder="Short Link's Title"
           value={formValues.title}
           onChange={handleChange}
-          className='text-black placeholder-gray-500 border-gray-300 focus:ring-green-500 focus:border-green-500'
+          className='text-black placeholder-gray-500 border-gray-300 focus:ring-[#00f4dd] focus:border-[#00f4dd]'
         />
         {errors.title && <Error message={errors.title} />}
 
@@ -121,7 +121,7 @@ export function CreateLink() {
           placeholder='Enter your Loooong URL'
           value={formValues.longUrl}
           onChange={handleChange}
-          className='text-black placeholder-gray-500 border-gray-300 focus:ring-green-500 focus:border-green-500'
+          className='text-black placeholder-gray-500 border-gray-300 focus:ring-[#00f4dd] focus:border-[#00f4dd]'
         />
         {errors.longUrl && <Error message={errors.longUrl} />}
 
@@ -135,7 +135,7 @@ export function CreateLink() {
             placeholder='Custom Link (optional)'
             value={formValues.customUrl}
             onChange={handleChange}
-            className='text-black placeholder-gray-500 border-gray-300 focus:ring-green-500 focus:border-green-500'
+            className='text-black placeholder-gray-500 border-gray-300 focus:ring-[#00f4dd] focus:border-[#00f4dd]'
           />
         </div>
 
@@ -144,7 +144,7 @@ export function CreateLink() {
         <DialogFooter className='sm:justify-start'>
           <Button
             type='button'
-            className='bg-green-600 text-white hover:bg-green-700'
+            className='bg-[#00f4dd] text-black hover:bg-[#00f4dd]'
             onClick={createNewLink}
             disabled={loading}
           >
