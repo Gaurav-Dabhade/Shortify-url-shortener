@@ -22,6 +22,8 @@ const Header = () => {
 
   const { loading, fn: fnLogout } = useFetch(logout);
 
+  console.log(user);
+
   return (
     <>
       <nav className='py-4 flex items-center justify-between'>
@@ -44,15 +46,17 @@ const Header = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuLabel>
-                  {user?.raw_user_meta_data?.name ||
+                  {user?.username ||
                     user?.user_metadata?.name ||
                     user?.email ||
                     "User"}
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
-                  <LinkIcon className='mr-1 h4 w-4' />
-                  My Links
+                  <Link to='/dashboard' className='flex'>
+                    <LinkIcon className='mr-1 h4 w-4' />
+                    My Links
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem className='text-red-400'>
                   <LogOut className='mr-1 h4 w-4' />
