@@ -44,7 +44,7 @@ const Header = () => {
                   <AvatarFallback>Profile</AvatarFallback>
                 </Avatar>
               </DropdownMenuTrigger>
-              <DropdownMenuContent>
+              <DropdownMenuContent className='bg-white text-black border border-gray-200 rounded-lg shadow-md w-48'>
                 <DropdownMenuLabel>
                   {user?.username ||
                     user?.user_metadata?.name ||

@@ -93,12 +93,16 @@ export function CreateLink() {
       }}
     >
       <DialogTrigger asChild>
-        <Button variant='destructive'>Create New Link</Button>
+        <Button className='bg-green-600 text-white hover:bg-green-700'>
+          Create New Link
+        </Button>
       </DialogTrigger>
-      <DialogContent className='sm:max-w-md'>
+
+      <DialogContent className='sm:max-w-md bg-white text-black rounded-lg shadow-lg'>
         <DialogHeader>
           <DialogTitle className='font-bold text-2xl'>Create New</DialogTitle>
         </DialogHeader>
+
         {formValues?.longUrl && (
           <QRCode ref={ref} size={250} value={formValues?.longUrl} />
         )}
@@ -108,29 +112,39 @@ export function CreateLink() {
           placeholder="Short Link's Title"
           value={formValues.title}
           onChange={handleChange}
+          className='text-black placeholder-gray-500 border-gray-300 focus:ring-green-500 focus:border-green-500'
         />
         {errors.title && <Error message={errors.title} />}
+
         <Input
           id='longUrl'
           placeholder='Enter your Loooong URL'
           value={formValues.longUrl}
           onChange={handleChange}
+          className='text-black placeholder-gray-500 border-gray-300 focus:ring-green-500 focus:border-green-500'
         />
         {errors.longUrl && <Error message={errors.longUrl} />}
+
         <div className='flex items-center gap-2'>
-          <Card className='p-2'>trimrr.in</Card> /
+          <Card className='p-2 bg-gray-50 text-black border border-gray-200'>
+            trimrr.in
+          </Card>
+          /
           <Input
             id='customUrl'
             placeholder='Custom Link (optional)'
             value={formValues.customUrl}
             onChange={handleChange}
+            className='text-black placeholder-gray-500 border-gray-300 focus:ring-green-500 focus:border-green-500'
           />
         </div>
+
         {error && <Error message={errors.message} />}
+
         <DialogFooter className='sm:justify-start'>
           <Button
             type='button'
-            variant='destructive'
+            className='bg-green-600 text-white hover:bg-green-700'
             onClick={createNewLink}
             disabled={loading}
           >
