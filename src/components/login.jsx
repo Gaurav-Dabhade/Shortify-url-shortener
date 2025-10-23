@@ -97,7 +97,10 @@ const Login = () => {
         </div>
       </CardContent>
       <CardFooter>
-        <Button variant='outline' onClick={handleLogin}>
+        <Button
+          className='bg-green-600 text-white hover:bg-green-700'
+          onClick={handleLogin}
+        >
           {loading ? <BeatLoader size={10} color='#36d7b7' /> : "Login"}
         </Button>
       </CardFooter>

@@ -33,7 +33,11 @@ const Header = () => {
 
         <div>
           {!user ? (
-            <Button variant='outline' onClick={() => navigate("/auth")}>
+            <Button
+              variant='outline'
+              onClick={() => navigate("/auth")}
+              className='border border-gray-300 text-white hover:bg-[#00f4dd] hover:text-black transition-colors duration-200'
+            >
               Login
             </Button>
           ) : (

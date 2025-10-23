@@ -127,7 +127,7 @@ export function CreateLink() {
 
         <div className='flex items-center gap-2'>
           <Card className='p-2 bg-gray-50 text-black border border-gray-200'>
-            trimrr.in
+            shortify.in
           </Card>
           /
           <Input

@@ -125,7 +125,10 @@ const Signup = () => {
         {errors.profile_pic && <Error message={errors.profile_pic} />}
       </CardContent>
       <CardFooter>
-        <Button onClick={handleSignup} variant='outline'>
+        <Button
+          onClick={handleSignup}
+          className='bg-green-600 text-white hover:bg-green-700'
+        >
           {loading ? (
             <BeatLoader size={10} color='#36d7b7' />
           ) : (

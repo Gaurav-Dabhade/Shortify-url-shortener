@@ -36,7 +36,10 @@ const LandingPage = () => {
           className='h-full flex-1 py-4 px-4'
           onChange={(e) => setLongUrl(e.target.value)}
         />
-        <Button className='h-full' type='submit' variant='outline'>
+        <Button
+          className='h-full border border-gray-300 text-white hover:bg-[#00f4dd] hover:text-black transition-colors duration-200'
+          type='submit'
+        >
           Shorten!
         </Button>
       </form>
